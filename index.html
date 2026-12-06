@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dayita — Portofolio | Build Smarter. Grow Further.</title>
+<meta name="description" content="Portofolio Dayita — Business Digital Platform: aplikasi kasir Dayita Ledger, Dayita MarketVista, produk digital, studio konten AI, dan galeri desain." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#2A0E16;
+    --burgundy-dark:#4D101D;
+    --burgundy:#841B2D;
+    --burgundy-bright:#B82032;
+    --cream:#FDF6E9;
+    --cream-2:#F7EBD7;
+    --gold:#FDE68A;
+    --gold-deep:#D9A441;
+    --line:rgba(77,16,29,.14);
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  html.lenis, html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto !important}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--burgundy);color:var(--cream)}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(253,246,233,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;letter-spacing:.14em;color:var(--burgundy-dark)}
+  .logo span{color:var(--burgundy-bright)}
+  .nav-links{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+  .nav-links a{opacity:.78;transition:opacity .2s}
+  .nav-links a:hover{opacity:1;color:var(--burgundy)}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(184,32,50,.55), transparent 60%),
+      radial-gradient(800px 480px at 8% 110%, rgba(253,230,138,.20), transparent 55%),
+      linear-gradient(160deg, var(--burgundy-dark) 0%, #5E1424 55%, var(--burgundy) 100%);
+    color:var(--cream);
+    padding:170px 0 110px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.78rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(2.6rem,7.2vw,5.4rem);
+    line-height:1.04;letter-spacing:-.01em;margin:22px 0 20px;max-width:12ch;
+  }
+  h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+  h1 .word > span{display:inline-block}
+  h1 em{font-style:italic;color:var(--gold)}
+  .hero-sub{max-width:56ch;font-size:clamp(1rem,1.6vw,1.15rem);color:rgba(253,246,233,.86)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95rem;
+    transition:transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-gold{background:var(--gold);color:var(--burgundy-dark)}
+  .btn-gold:hover{background:#fff0b8}
+  .btn-ghost{border:1px solid rgba(253,246,233,.45);color:var(--cream)}
+  .btn-ghost:hover{background:rgba(253,246,233,.12)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:38px;margin-top:56px;padding-top:30px;border-top:1px solid rgba(253,246,233,.18)}
+  .stat b{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:700;color:var(--gold);display:block;line-height:1}
+  .stat small{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(253,246,233,.72)}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--burgundy-dark);color:var(--cream);overflow:hidden;padding:16px 0;border-block:1px solid rgba(253,230,138,.25)}
+  .marquee-track{display:flex;gap:0;white-space:nowrap;width:max-content;will-change:transform}
+  .marquee-track span{font-family:'Fraunces',serif;font-size:1.05rem;letter-spacing:.22em;padding:0 22px}
+  .marquee-track i{color:var(--gold);font-style:normal}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:100px 0}
+  .sec-head{margin-bottom:48px}
+  .sec-eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--burgundy-bright)}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;color:var(--burgundy-dark);margin-top:10px;max-width:20ch}
+  .sec-sub{margin-top:14px;max-width:62ch;color:#5c3a42}
+
+  /* Tentang */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+  .about-text p{margin-bottom:16px;color:#4a2b33}
+  .about-points{display:grid;gap:14px}
+  .point{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .point b{color:var(--burgundy);display:block;margin-bottom:4px}
+  .point p{font-size:.94rem;color:#5c3a42}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px;display:flex;flex-direction:column;gap:10px;
+    box-shadow:0 1px 0 rgba(77,16,29,.04);
+    transition:box-shadow .3s ease, border-color .3s ease;
+    will-change:transform;
+  }
+  .card:hover{box-shadow:0 22px 44px -18px rgba(77,16,29,.28);border-color:rgba(184,32,50,.35)}
+  .card .num{font-family:'Fraunces',serif;font-size:.95rem;color:var(--gold-deep);font-weight:700;letter-spacing:.1em}
+  .card h3{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;color:var(--burgundy-dark);line-height:1.25}
+  .card p{font-size:.95rem;color:#5c3a42;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .tag{font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:var(--cream-2);color:var(--burgundy)}
+
+  /* Galeri */
+  .gallery{background:linear-gradient(180deg,var(--cream) 0%,#FBF0DC 100%)}
+  .art-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    transition:box-shadow .3s ease,border-color .3s ease;will-change:transform;
+  }
+  .art-card:hover{box-shadow:0 22px 44px -18px rgba(77,16,29,.30);border-color:rgba(184,32,50,.35)}
+  .art{aspect-ratio:4/3;display:block;width:100%}
+  .art-card .meta{padding:18px 20px 20px}
+  .art-card h3{font-family:'Fraunces',serif;font-size:1.12rem;font-weight:600;color:var(--burgundy-dark)}
+  .art-card p{font-size:.88rem;color:#5c3a42}
+  .gallery-note{margin-top:26px;font-size:.92rem;color:#7a5560;display:flex;align-items:center;gap:10px}
+  .gallery-note::before{content:"";width:26px;height:1px;background:var(--gold-deep)}
+
+  /* Keahlian */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:760px){.skills{grid-template-columns:1fr}}
+  .skill-box{background:var(--burgundy-dark);color:var(--cream);border-radius:var(--radius);padding:28px 26px}
+  .skill-box:nth-child(2){background:#5E1424}
+  .skill-box:nth-child(3){background:#6E1829}
+  .skill-box:nth-child(4){background:var(--burgundy)}
+  .skill-box h3{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:600;margin-bottom:14px;color:var(--gold)}
+  .skill-box .tags .tag{background:rgba(253,246,233,.12);color:var(--cream);border:1px solid rgba(253,246,233,.18)}
+
+  /* Kontak */
+  .contact{background:var(--burgundy-dark);color:var(--cream);text-align:center;padding:110px 0}
+  .contact h2{color:var(--cream);margin-inline:auto}
+  .contact p{max-width:58ch;margin:16px auto 0;color:rgba(253,246,233,.82)}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
+  .contact-links a{
+    padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95rem;
+    border:1px solid rgba(253,230,138,.5);color:var(--gold);
+    transition:background .25s ease,color .25s ease,transform .25s ease;
+  }
+  .contact-links a:hover{background:var(--gold);color:var(--burgundy-dark)}
+  footer{background:#380A14;color:rgba(253,246,233,.65);padding:30px 0;font-size:.86rem}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  .foot-inner b{color:var(--cream);letter-spacing:.14em;font-family:'Fraunces',serif}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#atas">DAYITA<span>.</span></a>
+    <div class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#galeri">Galeri Desain</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="atas">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Portofolio — Dayita</span>
+    <h1 id="heroTitle">Build Smarter. Grow <em>Further.</em></h1>
+    <p class="hero-sub" data-reveal>Platform digital &amp; produk yang dirancang dan dibangun end-to-end: aplikasi kasir, intelijen pasar berbasis AI, produk digital, dan studio konten.</p>
+    <div class="hero-cta" data-reveal>
+      <a class="btn btn-gold" href="#proyek">Lihat Proyek</a>
+      <a class="btn btn-ghost" href="#galeri">Galeri Desain</a>
+    </div>
+    <div class="hero-stats" data-reveal>
+      <div class="stat"><b>12+</b><small>Produk Digital</small></div>
+      <div class="stat"><b>4</b><small>Platform Live</small></div>
+      <div class="stat"><b>100%</b><small>Dibangun End-to-End</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>DAYITA LEDGER <i>✦</i> MARKETVISTA <i>✦</i> PRODUK DIGITAL <i>✦</i> STUDIO KONTEN <i>✦</i> DESAIN <i>✦</i> DATA ANALYST <i>✦</i> DIGITAL MARKETING <i>✦</i></span>
+    <span>DAYITA LEDGER <i>✦</i> MARKETVISTA <i>✦</i> PRODUK DIGITAL <i>✦</i> STUDIO KONTEN <i>✦</i> DESAIN <i>✦</i> DATA ANALYST <i>✦</i> DIGITAL MARKETING <i>✦</i></span>
+  </div>
+</div>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-eyebrow">Tentang</span>
+      <h2>Satu payung, banyak produk.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text" data-reveal>
+        <p>Dayita adalah <strong>Business Digital Platform</strong> — payung untuk produk dan layanan digital yang dibangun dari nol: aplikasi kasir untuk pemilik usaha, platform intelijen pasar, produk digital untuk UMKM &amp; kreator, hingga studio produksi konten berbasis AI.</p>
+        <p>Semua dirancang, dibangun, dan dirawat secara mandiri — dari desain antarmuka, kode, server, sampai pemasaran. Fokusnya sederhana: produk yang benar-benar dipakai, keputusan berbasis data, dan tampilan yang layak dibanggakan.</p>
+      </div>
+      <div class="about-points">
+        <div class="point" data-reveal><b>Dirancang untuk dipakai</b><p>Setiap produk lahir dari kebutuhan nyata pemilik usaha dan kreator, bukan sekadar demo.</p></div>
+        <div class="point" data-reveal><b>Dibangun end-to-end</b><p>Desain, pengembangan, server, dan distribusi dikerjakan dalam satu alur yang utuh.</p></div>
+        <div class="point" data-reveal><b>Berbasis data</b><p>Keputusan produk dan pemasaran diuji dengan angka — dari dashboard penjualan sampai analitik pasar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyek" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-eyebrow">Proyek &amp; Produk</span>
+      <h2>Karya yang sedang berjalan.</h2>
+      <p class="sec-sub">Enam lini utama Dayita — semuanya live dan terus dikembangkan.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Dayita Ledger — Aplikasi Kasir</h3>
+        <p>Aplikasi kasir Android offline-first untuk pemilik usaha: rantai hash SHA-256 per outlet, penambatan harian ke Base, multi-outlet, laporan Excel, dan cetak Bluetooth.</p>
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Cloudflare Workers</span><span class="tag">D1</span></div>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Dayita MarketVista</h3>
+        <p>Platform intelijen pasar berbasis AI: analisis saham &amp; kripto dengan probabilitas berbasis data historis, paper trading, dan data kepemilikan emiten IDX.</p>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Workers</span><span class="tag">AI</span></div>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Dayita Web &amp; News</h3>
+        <p>Website payung dengan Dayita ID (login OTP email), pembelian lisensi transfer manual, dan redaksi berita otomatis 10 artikel per hari.</p>
+        <div class="tags"><span class="tag">Workers</span><span class="tag">D1</span><span class="tag">Brevo</span><span class="tag">AI</span></div>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>AI Content Production Studio</h3>
+        <p>Studio produksi konten berbasis AI: naskah, suara narator, visual, dan distribusi ke YouTube, TikTok, Facebook, dan Instagram.</p>
+        <div class="tags"><span class="tag">AI Pipeline</span><span class="tag">CapCut</span><span class="tag">Remotion</span></div>
+      </article>
+      <article class="card">
+        <span class="num">05</span>
+        <h3>Produk Digital</h3>
+        <p>12 produk Peluang Digital + Template Supersheet Keuangan UMKM di Lynk.id, dan ekspor digital via Gumroad untuk pasar global.</p>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">PDF</span><span class="tag">Lynk.id</span><span class="tag">Gumroad</span></div>
+      </article>
+      <article class="card">
+        <span class="num">06</span>
+        <h3>Template &amp; Spreadsheet</h3>
+        <p>Template keuangan UMKM multi-varian: dashboard KPI, analitik produk terlaris, arus kas, dan laba rugi — siap pakai di Excel &amp; Google Sheets.</p>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">Google Sheets</span><span class="tag">Dashboard</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="galeri" class="gallery">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-eyebrow">Galeri Desain</span>
+      <h2>Desain yang dipelajari, dibuat, dan dikoleksi.</h2>
+      <p class="sec-sub">Pilihan karya desain Dayita — dari sampul produk sampai antarmuka aplikasi. Koleksi referensi lengkapnya menyusul di Pinterest.</p>
+    </div>
+    <div class="grid">
+      <article class="art-card">
+        <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Sampul produk premium">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4D101D"/><stop offset="1" stop-color="#B82032"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g1)"/>
+          <rect x="118" y="52" width="164" height="196" rx="10" fill="#FDF6E9"/>
+          <rect x="118" y="52" width="164" height="196" rx="10" fill="none" stroke="#FDE68A" stroke-width="3"/>
+          <rect x="138" y="78" width="124" height="10" rx="5" fill="#841B2D"/>
+          <rect x="138" y="98" width="88" height="8" rx="4" fill="#D9A441"/>
+          <rect x="138" y="130" width="124" height="52" rx="8" fill="#F7EBD7"/>
+          <polyline points="146,168 172,150 198,158 224,138 254,146" fill="none" stroke="#B82032" stroke-width="4" stroke-linecap="round"/>
+          <rect x="138" y="196" width="70" height="26" rx="13" fill="#841B2D"/>
+          <circle cx="330" cy="70" r="26" fill="#FDE68A" opacity=".85"/>
+          <circle cx="66" cy="232" r="16" fill="#FDE68A" opacity=".5"/>
+        </svg>
+        <div class="meta"><h3>Sampul Produk Premium</h3><p>Sampul &amp; kemasan produk digital — edisi premium dengan bingkai emas.</p></div>
+      </article>
+      <article class="art-card">
+        <svg class="art" viewBox="0 0 400 300" role="img" aria-label="UI aplikasi kasir">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EBD7"/><stop offset="1" stop-color="#FDF6E9"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g2)"/>
+          <rect x="150" y="26" width="100" height="248" rx="18" fill="#2A0E16"/>
+          <rect x="158" y="38" width="84" height="224" rx="12" fill="#FDF6E9"/>
+          <rect x="158" y="38" width="84" height="34" rx="12" fill="#841B2D"/>
+          <circle cx="172" cy="55" r="6" fill="#FDE68A"/>
+          <rect x="166" y="84" width="68" height="30" rx="7" fill="#fff" stroke="#E8D9BE"/>
+          <rect x="166" y="122" width="68" height="30" rx="7" fill="#fff" stroke="#E8D9BE"/>
+          <rect x="166" y="160" width="68" height="30" rx="7" fill="#fff" stroke="#E8D9BE"/>
+          <rect x="166" y="202" width="68" height="24" rx="12" fill="#B82032"/>
+          <rect x="52" y="96" width="66" height="44" rx="10" fill="#fff" stroke="#E8D9BE"/>
+          <rect x="282" y="150" width="66" height="44" rx="10" fill="#fff" stroke="#E8D9BE"/>
+          <polyline points="292,182 308,168 324,174 338,160" fill="none" stroke="#D9A441" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div class="meta"><h3>UI Aplikasi Kasir</h3><p>Antarmuka aplikasi Android — terang, jelas, dan cepat dipakai kasir.</p></div>
+      </article>
+      <article class="art-card">
+        <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Kartu Dayita ID">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4D101D"/><stop offset=".55" stop-color="#841B2D"/><stop offset="1" stop-color="#C98A5E"/></linearGradient></defs>
+          <rect width="400" height="300" fill="#2A0E16"/>
+          <rect x="86" y="58" width="228" height="184" rx="18" fill="url(#g3)"/>
+          <rect x="86" y="58" width="228" height="184" rx="18" fill="none" stroke="#FDE68A" stroke-width="2" opacity=".7"/>
+          <rect x="110" y="86" width="38" height="28" rx="6" fill="#F7EBD7"/>
+          <path d="M110 100h38M129 86v28" stroke="#D9A441" stroke-width="2"/>
+          <circle cx="282" cy="96" r="10" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <circle cx="282" cy="96" r="4" fill="#FDE68A"/>
+          <text x="110" y="196" font-family="Georgia,serif" font-size="24" letter-spacing="4" fill="#FDF6E9">DAYITA.ID</text>
+          <rect x="110" y="210" width="110" height="6" rx="3" fill="#FDE68A" opacity=".8"/>
+        </svg>
+        <div class="meta"><h3>Kartu Dayita ID</h3><p>Identitas visual &amp; kartu anggota — gradasi burgundy ke champagne.</p></div>
+      </article>
+      <article class="art-card">
+        <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Branding media sosial">
+          <rect width="400" height="300" fill="#841B2D"/>
+          <rect x="44" y="44" width="150" height="150" rx="16" fill="#FDF6E9"/>
+          <circle cx="119" cy="104" r="30" fill="#B82032"/>
+          <rect x="72" y="150" width="94" height="9" rx="4.5" fill="#4D101D"/>
+          <rect x="86" y="166" width="66" height="7" rx="3.5" fill="#D9A441"/>
+          <rect x="214" y="44" width="142" height="96" rx="16" fill="#FDE68A"/>
+          <polyline points="232,118 262,92 292,104 322,74 340,84" fill="none" stroke="#4D101D" stroke-width="4" stroke-linecap="round"/>
+          <rect x="214" y="158" width="142" height="98" rx="16" fill="#4D101D"/>
+          <rect x="234" y="180" width="102" height="10" rx="5" fill="#FDF6E9"/>
+          <rect x="234" y="200" width="74" height="8" rx="4" fill="#FDE68A"/>
+          <rect x="234" y="218" width="52" height="20" rx="10" fill="#B82032"/>
+          <rect x="44" y="214" width="150" height="42" rx="21" fill="#FDF6E9"/>
+          <circle cx="70" cy="235" r="10" fill="#B82032"/>
+          <rect x="90" y="230" width="84" height="9" rx="4.5" fill="#4D101D"/>
+        </svg>
+        <div class="meta"><h3>Branding Media Sosial</h3><p>Banner, sampul, dan konten visual dengan identitas burgundy–emas.</p></div>
+      </article>
+      <article class="art-card">
+        <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Dashboard keuangan">
+          <rect width="400" height="300" fill="#FDF6E9"/>
+          <rect x="40" y="36" width="320" height="228" rx="16" fill="#fff" stroke="#E8D9BE"/>
+          <rect x="40" y="36" width="320" height="40" rx="16" fill="#4D101D"/>
+          <circle cx="62" cy="56" r="5" fill="#FDE68A"/><circle cx="80" cy="56" r="5" fill="#FDE68A" opacity=".6"/><circle cx="98" cy="56" r="5" fill="#FDE68A" opacity=".35"/>
+          <rect x="60" y="92" width="86" height="52" rx="10" fill="#F7EBD7"/>
+          <rect x="158" y="92" width="86" height="52" rx="10" fill="#F7EBD7"/>
+          <rect x="256" y="92" width="86" height="52" rx="10" fill="#841B2D"/>
+          <rect x="72" y="104" width="44" height="8" rx="4" fill="#841B2D"/>
+          <rect x="72" y="120" width="60" height="12" rx="6" fill="#2A0E16"/>
+          <rect x="170" y="104" width="44" height="8" rx="4" fill="#841B2D"/>
+          <rect x="170" y="120" width="60" height="12" rx="6" fill="#2A0E16"/>
+          <rect x="268" y="104" width="44" height="8" rx="4" fill="#FDE68A"/>
+          <rect x="268" y="120" width="60" height="12" rx="6" fill="#FDF6E9"/>
+          <rect x="60" y="160" width="180" height="86" rx="10" fill="#FDF6E9" stroke="#E8D9BE"/>
+          <rect x="78" y="206" width="20" height="28" rx="4" fill="#D9A441"/>
+          <rect x="108" y="190" width="20" height="44" rx="4" fill="#B82032"/>
+          <rect x="138" y="198" width="20" height="36" rx="4" fill="#841B2D"/>
+          <rect x="168" y="178" width="20" height="56" rx="4" fill="#4D101D"/>
+          <rect x="198" y="186" width="20" height="48" rx="4" fill="#D9A441"/>
+          <circle cx="298" cy="203" r="34" fill="none" stroke="#841B2D" stroke-width="12" stroke-dasharray="140 74" transform="rotate(-90 298 203)"/>
+          <circle cx="298" cy="203" r="34" fill="none" stroke="#FDE68A" stroke-width="12" stroke-dasharray="50 164" transform="rotate(60 298 203)"/>
+        </svg>
+        <div class="meta"><h3>Dashboard Keuangan</h3><p>Visualisasi data &amp; laporan — KPI, tren, dan analitik produk.</p></div>
+      </article>
+      <article class="art-card">
+        <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Ilustrasi web">
+          <defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7EBD7"/><stop offset="1" stop-color="#F3DFC0"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g6)"/>
+          <rect x="56" y="48" width="288" height="204" rx="16" fill="#fff" stroke="#E0CBA4"/>
+          <rect x="56" y="48" width="288" height="36" rx="16" fill="#2A0E16"/>
+          <circle cx="76" cy="66" r="5" fill="#FDE68A"/><circle cx="94" cy="66" r="5" fill="#FDE68A" opacity=".6"/><circle cx="112" cy="66" r="5" fill="#FDE68A" opacity=".35"/>
+          <rect x="76" y="102" width="150" height="14" rx="7" fill="#4D101D"/>
+          <rect x="76" y="124" width="110" height="9" rx="4.5" fill="#B82032"/>
+          <rect x="76" y="142" width="180" height="7" rx="3.5" fill="#C9A98A"/>
+          <rect x="76" y="155" width="160" height="7" rx="3.5" fill="#C9A98A"/>
+          <rect x="76" y="176" width="86" height="26" rx="13" fill="#841B2D"/>
+          <rect x="172" y="176" width="86" height="26" rx="13" fill="none" stroke="#841B2D" stroke-width="2"/>
+          <circle cx="292" cy="140" r="34" fill="#FDE68A"/>
+          <path d="M272 150 L292 122 L312 150 Z" fill="#841B2D"/>
+          <rect x="76" y="218" width="248" height="8" rx="4" fill="#F0E2C8"/>
+        </svg>
+        <div class="meta"><h3>Ilustrasi Web</h3><p>Ilustrasi unik untuk web &amp; tools — ringan dan ramah di ponsel.</p></div>
+      </article>
+    </div>
+    <p class="gallery-note" data-reveal>Karya desain pilihan Dayita — koleksi referensi lengkap menyusul di Pinterest.</p>
+  </div>
+</section>
+
+<section id="keahlian">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-eyebrow">Keahlian</span>
+      <h2>Empat bidang, satu tujuan: bertumbuh.</h2>
+    </div>
+    <div class="skills">
+      <div class="skill-box" data-reveal>
+        <h3>Digital Marketing</h3>
+        <div class="tags">
+          <span class="tag">Social Media Marketing</span><span class="tag">SEO</span><span class="tag">Content Marketing</span><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag">Copywriting</span><span class="tag">Conversion Optimization</span>
+        </div>
+      </div>
+      <div class="skill-box" data-reveal>
+        <h3>Data Analyst</h3>
+        <div class="tags">
+          <span class="tag">Excel &amp; Google Sheets</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Data Visualization</span><span class="tag">Statistik</span><span class="tag">Data Interpretation</span>
+        </div>
+      </div>
+      <div class="skill-box" data-reveal>
+        <h3>Development</h3>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Kotlin &amp; Android</span><span class="tag">HTML/CSS/JavaScript</span><span class="tag">GSAP</span><span class="tag">Motion</span><span class="tag">Lenis</span>
+        </div>
+      </div>
+      <div class="skill-box" data-reveal>
+        <h3>Desain</h3>
+        <div class="tags">
+          <span class="tag">UI Design</span><span class="tag">Sampul Produk</span><span class="tag">Branding</span><span class="tag">Figma</span><span class="tag">Canva</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="contact">
+  <div class="wrap">
+    <span class="sec-eyebrow" style="color:var(--gold)" data-reveal>Kontak</span>
+    <h2 data-reveal>Mari bangun sesuatu.</h2>
+    <p data-reveal>Punya proyek, produk, atau kolaborasi? Dayita terbuka untuk kerja sama pembangunan produk digital, template &amp; spreadsheet, desain, dan konten.</p>
+    <div class="contact-links" data-reveal>
+      <a href="https://github.com/Akagami86" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://lynk.id/wirantooke" target="_blank" rel="noopener">Lynk.id</a>
+      <a href="https://dayitakarya.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://dayita-web.dayita.workers.dev" target="_blank" rel="noopener">Website Dayita</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span><b>DAYITA</b> — Build Smarter. Grow Further.</span>
+    <span>© 2026 Dayita · Dibangun dengan GSAP · Motion · Lenis</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  // ---------- Lenis smooth scroll + GSAP sync ----------
+  var lenis = null;
+  if (window.Lenis && window.gsap) {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on('scroll', function(){ if (window.ScrollTrigger) ScrollTrigger.update(); });
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Anchor links via Lenis
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id.length > 1) {
+        var target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          if (lenis) lenis.scrollTo(target, { offset: -70 });
+          else target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ---------- Hero title: per-word reveal ----------
+    var title = document.getElementById('heroTitle');
+    if (title) {
+      var nodes = Array.prototype.slice.call(title.childNodes);
+      title.innerHTML = '';
+      nodes.forEach(function(node){
+        if (node.nodeType === 3) {
+          node.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { title.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'word';
+            var inner = document.createElement('span'); inner.textContent = part;
+            w.appendChild(inner); title.appendChild(w);
+          });
+        } else {
+          var w = document.createElement('span'); w.className = 'word';
+          var inner = document.createElement('span'); inner.appendChild(node);
+          w.appendChild(inner); title.appendChild(w);
+        }
+      });
+      gsap.from('#heroTitle .word > span', {
+        yPercent: 110, duration: 1, ease: 'power4.out', stagger: 0.09, delay: 0.15
+      });
+    }
+
+    // ---------- Generic reveals ----------
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.from(el, {
+        y: 34, opacity: 0, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }
+      });
+    });
+
+    // ---------- Marquee infinite loop ----------
+    var track = document.getElementById('marqueeTrack');
+    if (track) {
+      gsap.to(track, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
+    }
+
+    // ---------- Hero parallax glow ----------
+    gsap.to('.hero', {
+      backgroundPosition: '50% 30%', ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+  }
+})();
+</script>
+<script type="module">
+  // ---------- Motion: card entrance + hover ----------
+  try {
+    const { animate, inView, hover } = await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');
+    const cards = document.querySelectorAll('.card, .art-card');
+    cards.forEach((el, i) => {
+      el.style.opacity = '0';
+      inView(el, () => {
+        animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.65, delay: (i % 3) * 0.09, easing: [0.22, 1, 0.36, 1] });
+      }, { amount: 0.25 });
+      hover(el, () => {
+        animate(el, { y: -6, scale: 1.012 }, { duration: 0.28, easing: 'ease-out' });
+        return () => animate(el, { y: 0, scale: 1 }, { duration: 0.28, easing: 'ease-out' });
+      });
+    });
+  } catch (e) {
+    // Motion unavailable: cards stay visible, CSS hover still applies.
+    document.querySelectorAll('.card, .art-card').forEach(el => { el.style.opacity = ''; });
+  }
+</script>
+</body>
+</html>
