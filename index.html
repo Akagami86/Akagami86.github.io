@@ -36,7 +36,7 @@ nav a{color:#1c1917}
 section{padding:38px 0 6px}
 section h2{font-size:clamp(20px,3vw,26px);color:#4D101D}
 section .lead{color:#57534E;max-width:680px;margin:6px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.grid .card{grid-column:span 2}.grid .card:nth-child(4),.grid .card:nth-child(5){grid-column:span 3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:#fff;border:1px solid #E7E5E8;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(28,25,23,.05);display:flex;flex-direction:column}
 .card img.cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -44,7 +44,7 @@ section .lead{color:#57534E;max-width:680px;margin:6px 0 18px}
 .card h3{font-size:16px;color:#1c1917}
 .card p{font-size:12.5px;color:#44403C;flex:1}
 .card a.more{font-weight:700;font-size:13px}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tool{background:#fff;border:1px solid #E7E5E8;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(28,25,23,.05)}
 .tool img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .tool .body{padding:14px 16px}
@@ -56,7 +56,7 @@ section .lead{color:#57534E;max-width:680px;margin:6px 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{background:#FDF3F5;border:1px solid #EBC9D1;color:#841B2D;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:600}
 .skill p{font-size:12.5px;color:#57534E;margin-top:10px}
-.cert{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:26px;align-items:center;background:#FDF8F2;border:1px solid #E7E5E8;border-radius:18px;padding:22px}
+.cert{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:#FDF8F2;border:1px solid #E7E5E8;border-radius:18px;padding:22px}
 .cert img{width:100%;height:auto;aspect-ratio:800/567;object-fit:contain;display:block;border-radius:12px;border:1px solid #DCD9DE}
 .cert>div{min-width:0}
 .cert h3{font-size:18px;margin:4px 0 8px}
@@ -66,9 +66,8 @@ section .lead{color:#57534E;max-width:680px;margin:6px 0 18px}
 .contact .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .contact .links a{background:#fff;color:#841B2D;font-weight:700;padding:10px 18px;border-radius:999px;font-size:13px}
 footer{border-top:1px solid #E7E5E8;padding:20px 0 30px;color:#78716C;font-size:12px;text-align:center}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.grid .card,.grid .card:nth-child(4){grid-column:span 1}.grid .card:nth-child(5){grid-column:span 2}.tools{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.cert,.skills{grid-template-columns:1fr}nav{display:none}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.grid .card:nth-child(5){grid-column:span 1}.profile{flex-direction:column;text-align:center}.btn.ghost{margin-left:0}.contact .links a{overflow-wrap:anywhere}}
-@media(max-width:380px){.tools{grid-template-columns:1fr}}
+@media(max-width:820px){.grid,.tools{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.cert,.skills{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:540px){.grid,.tools{grid-template-columns:1fr}.profile{flex-direction:column;text-align:center}.btn.ghost{margin-left:0}.contact .links a{overflow-wrap:anywhere}}
 a:focus-visible{outline:3px solid #C9A227;outline-offset:3px}
 </style>
 </head>
@@ -96,7 +95,7 @@ a:focus-visible{outline:3px solid #C9A227;outline-offset:3px}
 </div></div>
 
 <div class="wrap"><div class="stats">
-<div class="stat"><b>8</b><span>tools gratis interaktif</span></div>
+<div class="stat"><b>9</b><span>tools gratis interaktif</span></div>
 <div class="stat"><b>1.000</b><span>template CV Builder</span></div>
 <div class="stat"><b>42</b><span>role di Peta Peluang</span></div>
 <div class="stat"><b>5</b><span>berita Dayita News / hari</span></div>
@@ -111,7 +110,7 @@ a:focus-visible{outline:3px solid #C9A227;outline-offset:3px}
 <img class="cover" src="https://dayita-web.dayita.workers.dev/img/sampul-proyek-dayita-logo-600.webp" alt="Logo Dayita D Pita Warna" width="600" height="337" loading="lazy" decoding="async">
 <div class="body"><span class="tag">WEB · TOOLS GRATIS</span>
 <h3>Dayita — Business Digital Platform</h3>
-<p>Web payung Dayita dengan Dayita ID (OTP email), Dayita News, dan delapan tools gratis perjalanan karier: Kuis Bidang, Career Roadmap 30 Hari, Generator Brief, Portfolio Builder, CV Builder 1.000 template, Peta Peluang, Interview Simulator, dan Content Planner.</p>
+<p>Web payung Dayita dengan Dayita ID (OTP email), Dayita News, dan sembilan tools gratis perjalanan karier dan usaha: Kuis Bidang, Career Roadmap 30 Hari, Generator Brief, Portfolio Builder, CV Builder 1.000 template, Peta Peluang, Interview Simulator, Content Planner, dan Finance Calculator.</p>
 <a class="more" href="https://dayita-web.dayita.workers.dev/tools">Lihat Tools Gratis →</a></div>
 </article>
 
@@ -151,8 +150,8 @@ a:focus-visible{outline:3px solid #C9A227;outline-offset:3px}
 </div></section>
 
 <section id="tools"><div class="wrap">
-<h2>Delapan Tools Gratis Dayita</h2>
-<p class="lead">Satu perjalanan: temukan bidangmu, susun rencana, latihan, bangun portofolio dan CV, cari peluang, latihan wawancara, lalu rencanakan kontenmu. Semua gratis tanpa login.</p>
+<h2>Sembilan Tools Gratis Dayita</h2>
+<p class="lead">Satu perjalanan: temukan bidangmu, susun rencana, latihan, bangun portofolio dan CV, cari peluang, latihan wawancara, rencanakan kontenmu, lalu hitung harga jual usahamu. Semua gratis tanpa login.</p>
 <div class="tools">
 <a class="tool" href="https://dayita-web.dayita.workers.dev/tools/kuis"><img src="https://dayita-web.dayita.workers.dev/img/sampul-kuis-600.webp" alt="Kuis Bidang" width="600" height="337" loading="lazy" decoding="async"><div class="body"><h3>Kuis Bidang · Career Quiz</h3><p>18 pertanyaan berubah-ubah untuk menemukan bidang karier digital yang cocok.</p></div></a>
 <a class="tool" href="https://dayita-web.dayita.workers.dev/tools/roadmap"><img src="https://dayita-web.dayita.workers.dev/img/sampul-roadmap-600.webp" alt="Career Roadmap" width="600" height="337" loading="lazy" decoding="async"><div class="body"><h3>Career Roadmap 30 Hari</h3><p>Rencana belajar harian 30 hari per bidang, checklist tersimpan di perangkat.</p></div></a>
@@ -162,6 +161,7 @@ a:focus-visible{outline:3px solid #C9A227;outline-offset:3px}
 <a class="tool" href="https://dayita-web.dayita.workers.dev/tools/peluang"><img src="https://dayita-web.dayita.workers.dev/img/sampul-peluang-600.webp" alt="Peta Peluang" width="600" height="337" loading="lazy" decoding="async"><div class="body"><h3>Peta Peluang · Career Map</h3><p>42 role berjenjang di 6 bidang dengan tautan pencarian lowongan aslinya.</p></div></a>
 <a class="tool" href="https://dayita-web.dayita.workers.dev/tools/wawancara"><img src="https://dayita-web.dayita.workers.dev/img/sampul-wawancara-600.webp" alt="Interview Simulator" width="600" height="337" loading="lazy" decoding="async"><div class="body"><h3>Interview Simulator</h3><p>90 pertanyaan wawancara berubah-ubah dengan panduan jawaban jujur.</p></div></a>
 <a class="tool" href="https://dayita-web.dayita.workers.dev/tools/kalender-konten"><img src="https://dayita-web.dayita.workers.dev/img/sampul-kalender-konten-600.webp" alt="Content Planner" width="600" height="337" loading="lazy" decoding="async"><div class="body"><h3>Content Planner</h3><p>Kalender konten 7–30 hari dengan bank 60 ide dan unduh CSV.</p></div></a>
+<a class="tool" href="https://dayita-web.dayita.workers.dev/tools/keuangan"><img src="https://dayita-web.dayita.workers.dev/img/sampul-keuangan-600.webp" alt="Finance Calculator" width="600" height="337" loading="lazy" decoding="async"><div class="body"><h3>Finance Calculator</h3><p>Harga jual, titik impas, dan simulasi diskon usaha kecil.</p></div></a>
 </div>
 </div></section>
 
